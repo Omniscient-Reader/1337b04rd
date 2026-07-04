@@ -31,3 +31,27 @@ type Comment struct {
 	AvatarURL  string    `json:"avatar_url"`
 	CreatedAt  time.Time `json:"created_at"`
 }
+
+func (p *Post) IsOld(timeoutMinutes int) bool {
+	deadline := time.Now().Add(-time.Duration(timeoutMinutes) * time.Minute)
+	return p.CreatedAt.Before(deadline)
+}
+
+// Validate checks if a post conforms to core platform constraints
+func (p *Post) Validate() bool {
+	if len(p.Title) == 0 || len(p.Title) > 100 {
+		return false
+	}
+	if len(p.Content) == 0 {
+		return false
+	}
+	return true
+}
+
+// CanComment determines if a user session is active and allowed to publish
+func (s *UserSession) CanComment() bool {
+	if s.Token == "" || s.APIName == "" {
+		return false
+	}
+	return true
+}
