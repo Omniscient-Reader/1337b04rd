@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Archived Thread #{{.Post.ID}}</title>
+    <style>
+        body { background: #121212; color: #ff9900; font-family: monospace; padding: 20px; }
+        a { color: #00ffff; }
+        .op { border: 2px solid #ff9900; padding: 20px; background: #1a1a1a; margin-bottom: 20px; }
+        .comment { border-left: 3px solid #ff9900; padding-left: 15px; margin: 15px 0; background: #111; padding: 10px; }
+        .avatar { width: 30px; height: 30px; vertical-align: middle; border-radius: 50%; }
+        .lock-banner { background: #330000; color: #ff3333; border: 1px solid #ff3333; padding: 10px; text-align: center; font-weight: bold; margin-bottom: 20px; }
+    </style>
+</head>
+<body>
+    <a href="/archive">&lt;&lt; Return to Archive Vault</a>
+    <hr>
+
+    <div class="lock-banner">
+        ⚠️ THIS THREAD HAS BEEN ARCHIVED. NEW REPLIES ARE PERMANENTLY DISABLED.
+    </div>
+
+    <div class="op">
+        <h2>{{.Post.Title}}</h2>
+        <p>
+            <img src="{{.Post.AvatarURL}}" class="avatar"> 
+            <strong>{{.Post.AuthorName}}</strong> — Thread ID: <span>{{.Post.ID}}</span>
+        </p>
+        <p style="white-space: pre-wrap;">{{.Post.Content}}</p>
+        {{if .Post.ImageURL}}<img src="{{.Post.ImageURL}}" style="max-width: 500px; display:block; margin-top:10px;">{{end}}
+    </div>
+
+    <h3>Replies Vault</h3>
+    {{range .Comments}}
+    <div class="comment">
+        <p>
+            <img src="{{.AvatarURL}}" class="avatar"> 
+            <strong>{{.AuthorName}}</strong> 
+            {{if .ParentID}}<small style="color:#aaa;">(Replied to #{{.ParentID}})</small>{{end}}
+            <span style="float:right; color:#888;">Comment ID: {{.ID}}</span>
+        </p>
+        <p style="white-space: pre-wrap;">{{.Content}}</p>
+    </div>
+    {{else}}
+    <p style="color: #666;">This thread was archived with no replies.</p>
+    {{end}}
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>1337b04rd - Archive Vault</title>
+    <style>
+        body { background: #121212; color: #ff9900; font-family: monospace; padding: 20px; }
+        a { color: #00ffff; }
+        .grid { display: flex; flex-wrap: wrap; gap: 20px; margin-top: 20px; }
+        .card { border: 1px solid #ff9900; padding: 15px; width: 250px; background: #1a1a1a; }
+        .thumb { max-width: 100%; max-height: 150px; display: block; margin-top: 10px; opacity: 0.6; }
+        .nav-btn { display: inline-block; padding: 10px; border: 1px solid #ff9900; text-decoration: none; color: #ff9900; background: #000; margin-right: 10px; }
+        .status-tag { background: #331a00; color: #ff9900; padding: 2px 6px; font-size: 11px; float: right; border: 1px solid #ff9900; }
+    </style>
+</head>
+<body>
+    <h1>🗄️ 1337b04rd // Historical Archive Vault</h1>
+    <p style="color: #888;">Threads here are locked. Read-only access enabled.</p>
+    <hr>
+    <a href="/catalog" class="nav-btn">&lt;&lt; Back to Active Catalog</a>
+    <a href="/create-post" class="nav-btn">[+] Create New Thread</a>
+    <hr>
+
+    <div class="grid">
+        {{range .}}
+        <div class="card">
+            <span class="status-tag">{{if .IsArchived}}ARCHIVED{{else}}ACTIVE{{end}}</span>
+            <h3><a href="/post/{{.ID}}">{{.Title}}</a></h3>
+            <p><strong>By:</strong> {{.AuthorName}} <img src="{{.AvatarURL}}" style="width:20px; vertical-align:middle;"></p>
+            <p>{{.Content}}</p>
+            {{if .ImageURL}}<img src="{{.ImageURL}}" class="thumb">{{end}}
+            <br>
+            <small>ID: {{.ID}} | {{.CreatedAt.Format "2006-01-02 15:04:05"}}</small>
+        </div>
+        {{else}}
+        <p style="color: #666;">The vault is empty. No threads have expired or been archived yet.</p>
+        {{end}}
+    </div>
+</body>
+</html>

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>1337b04rd - New Thread</title>
+    <style>
+        body { background: #121212; color: #00ff00; font-family: monospace; padding: 20px; }
+        input, textarea { background: #000; color: #00ff00; border: 1px solid #00ff00; padding: 8px; width: 100%; max-width: 400px; display: block; margin-bottom: 15px; }
+        input[type="submit"] { width: auto; cursor: pointer; background: #1a1a1a; }
+        a { color: #00ffff; }
+    </style>
+</head>
+<body>
+    <h1>[+] Launch a New Anonymous Thread</h1>
+    <a href="/catalog">&lt;&lt; Back to Catalog</a>
+    <hr>
+    
+    <form action="/api/post" method="POST" enctype="multipart/form-data">
+        <label>Thread Title:</label>
+        <input type="text" name="title" required placeholder="Hacking mainframe layout...">
+
+        <label>Custom Name (Optional override):</label>
+        <input type="text" name="custom_name" placeholder="Anonymous">
+
+        <label>Message Content:</label>
+        <textarea name="content" rows="6" required placeholder="Type your text or ASCII art..."></textarea>
+
+        <label>File Attachment (Image):</label>
+        <input type="file" name="image" accept="image/*">
+
+        <input type="submit" value="Submit Manifest To Board">
+    </form>
+</body>
+</html>

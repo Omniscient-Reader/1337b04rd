@@ -1,0 +1,15 @@
+# Compiled binaries
+1337b04rd
+
+# Local Environment Variables and sensitive access keys
+.env
+*.env
+
+# Operating System Files
+.DS_Store
+Thumbs.db
+
+# IDE specific cache directories
+.idea/
+.vscode/
+.cursor/
